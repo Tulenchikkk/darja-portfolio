@@ -9,15 +9,29 @@
     "about": "Я дизайнер. Создаю визуальные решения для цифровых и физических продуктов.",
     "aboutExtra": "Здесь можно рассказать о специализации, опыте и подходе к работе.",
     "approach": "Форма следует за смыслом.\nДетали создают впечатление.",
-    "email": "hello@example.com",
-    "github": "https://github.com/",
-    "behance": "https://www.behance.net/"
+    "email": "hello@example.com"
   },
   "categories": [
-    { "id": "social", "title": "Соцсети", "folder": "social" },
-    { "id": "tabletop", "title": "Настольные игры", "folder": "tabletop" },
-    { "id": "print", "title": "Печатная продукция", "folder": "print" },
-    { "id": "websites", "title": "Сайты", "folder": "websites" }
+    {
+      "id": "social",
+      "title": "Соцсети",
+      "folder": "social"
+    },
+    {
+      "id": "tabletop",
+      "title": "Настольные игры",
+      "folder": "tabletop"
+    },
+    {
+      "id": "print",
+      "title": "Печатная продукция",
+      "folder": "print"
+    },
+    {
+      "id": "websites",
+      "title": "Сайты",
+      "folder": "websites"
+    }
   ],
   "projects": {}
 }

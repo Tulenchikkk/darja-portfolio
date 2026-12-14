@@ -50,7 +50,6 @@ function applySiteContent(){
   const approach=document.querySelector(".about-strip p:nth-of-type(2)");
   if(approach&&siteConfig.approach)approach.innerHTML=safeText(siteConfig.approach).replace(/\n/g,"<br>").replace(/Детали создают впечатление\./,"<strong>Детали создают впечатление.</strong>");
   const mail=document.querySelector('.social-links a[href^="mailto:"]'); if(mail){mail.href=`mailto:${siteConfig.email||""}`;}
-  const socials=document.querySelectorAll(".social-links a"); if(socials[0]&&siteConfig.github)socials[0].href=siteConfig.github; if(socials[1]&&siteConfig.behance)socials[1].href=siteConfig.behance;
   const bar=document.querySelector(".category-bar");
   if(bar){bar.innerHTML='<button class="category-chip active" data-category="all">Все работы <span>↗</span></button>'+(Object.entries(CATEGORY_LABELS).map(([id,label])=>`<button class="category-chip" data-category="${safeText(id)}">${safeText(label)}</button>`).join(""));}
 }
