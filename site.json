@@ -1,0 +1,23 @@
+{
+  "site": {
+    "name": "Дарья Горохова",
+    "title": "Дизайнер",
+    "tagline": "ДИЗАЙН,\nКОТОРЫЙ\nГОВОРИТ.",
+    "description": "Визуальные решения для цифровых и физических продуктов.",
+    "intro": "Идеи, превращённые в визуальные системы.",
+    "aboutTitle": "Привет. Я — Дарья.",
+    "about": "Я дизайнер. Создаю визуальные решения для цифровых и физических продуктов.",
+    "aboutExtra": "Здесь можно рассказать о специализации, опыте и подходе к работе.",
+    "approach": "Форма следует за смыслом.\nДетали создают впечатление.",
+    "email": "hello@example.com",
+    "github": "https://github.com/",
+    "behance": "https://www.behance.net/"
+  },
+  "categories": [
+    { "id": "social", "title": "Соцсети", "folder": "social" },
+    { "id": "tabletop", "title": "Настольные игры", "folder": "tabletop" },
+    { "id": "print", "title": "Печатная продукция", "folder": "print" },
+    { "id": "websites", "title": "Сайты", "folder": "websites" }
+  ],
+  "projects": {}
+}

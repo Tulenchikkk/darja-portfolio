@@ -1,9 +1,5 @@
-const CATEGORY_LABELS = {
-  social: "Соцсети",
-  "board-games": "Настольные игры",
-  print: "Печатная продукция",
-  websites: "Сайты"
-};
+let CATEGORY_LABELS = {};
+let siteConfig = {};
 const app = document.getElementById("app");
 const grid = document.getElementById("project-grid");
 const modal = document.getElementById("project-modal");
@@ -28,17 +24,35 @@ function normalizeProject(p){
 }
 async function loadPortfolio(){
   try{
-    const response=await fetch("./portfolio-index.json",{cache:"no-store"});
-    if(!response.ok) throw new Error("index unavailable");
+    const response=await fetch("./site-data.json",{cache:"no-store"});
+    if(!response.ok) throw new Error("site data unavailable");
     const data=await response.json();
+    siteConfig=data.site||{};
+    CATEGORY_LABELS=Object.fromEntries((data.categories||[]).map(c=>[c.id,c.title]));
     projects=(Array.isArray(data.projects)?data.projects:[]).map(normalizeProject).filter(Boolean);
-    document.getElementById("data-note").textContent=projects.length ? "" : "Пока нет опубликованных проектов. Добавьте первую папку в portfolio/.";
+    applySiteContent();
+    document.getElementById("data-note").textContent=projects.length ? "" : "Пока нет работ. Добавьте папку проекта в portfolio/works/ — сайт найдёт её автоматически.";
   }catch(error){
     projects=[];
-    document.getElementById("data-note").textContent="Не удалось загрузить каталог. Проверьте наличие portfolio-index.json и подключение к интернету.";
+    document.getElementById("data-note").textContent="Не удалось загрузить site-data.json. Проверьте настройки сайта и повторите публикацию.";
   }
   render();
   route();
+}
+function applySiteContent(){
+  const setText=(selector,value)=>{const el=document.querySelector(selector);if(el&&value)el.textContent=value;};
+  setText(".brand",siteConfig.name||"ПОРТФОЛИО");
+  const brand=document.querySelector(".brand"); if(brand){const span=document.createElement("span");span.textContent=siteConfig.title||"дизайнер";brand.append(span);}
+  setText(".hero h1",siteConfig.tagline||"ДИЗАЙН, КОТОРЫЙ ГОВОРИТ.");
+  const hero=document.querySelector(".hero h1"); if(hero&&siteConfig.tagline)hero.innerHTML=safeText(siteConfig.tagline).replace(/\n/g,"<br>").replace(/ГОВОРИТ\./,"<span>ГОВОРИТ.</span>");
+  setText(".hero-description",siteConfig.description);
+  setText(".section-note",siteConfig.intro);
+  const approach=document.querySelector(".about-strip p:nth-of-type(2)");
+  if(approach&&siteConfig.approach)approach.innerHTML=safeText(siteConfig.approach).replace(/\n/g,"<br>").replace(/Детали создают впечатление\./,"<strong>Детали создают впечатление.</strong>");
+  const mail=document.querySelector('.social-links a[href^="mailto:"]'); if(mail){mail.href=`mailto:${siteConfig.email||""}`;}
+  const socials=document.querySelectorAll(".social-links a"); if(socials[0]&&siteConfig.github)socials[0].href=siteConfig.github; if(socials[1]&&siteConfig.behance)socials[1].href=siteConfig.behance;
+  const bar=document.querySelector(".category-bar");
+  if(bar){bar.innerHTML='<button class="category-chip active" data-category="all">Все работы <span>↗</span></button>'+(Object.entries(CATEGORY_LABELS).map(([id,label])=>`<button class="category-chip" data-category="${safeText(id)}">${safeText(label)}</button>`).join(""));}
 }
 function render(){
   const query=document.getElementById("search").value.trim().toLowerCase();
@@ -149,10 +163,10 @@ function showInfoPage(which){
   document.querySelector(".hero").hidden=true;document.querySelector(".works-section").hidden=true;document.querySelector(".about-strip").hidden=true;
   const old=document.getElementById("info-page");if(old)old.remove();
   const section=document.createElement("section");section.id="info-page";section.className="page-copy";
-  section.innerHTML=which==="about"?`<p class="eyebrow">ОБО МНЕ</p><h1>Привет.<br>Я — Дарья.</h1><p>Я дизайнер. Создаю визуальные решения для цифровых и физических продуктов: от графики для социальных сетей до настольных игр, печатных материалов и сайтов.</p><p>Здесь можно разместить краткую биографию, специализацию и информацию о процессе работы.</p><a href="#/">← Вернуться к работам</a>`:`<p class="eyebrow">КОНТАКТЫ</p><h1>ДАВАЙТЕ<br>СОЗДАДИМ.</h1><p>По вопросам сотрудничества и новым проектам:</p><p><a href="mailto:hello@example.com">hello@example.com ↗</a></p><a href="#/">← Вернуться к работам</a>`;
+  section.innerHTML=which==="about"?`<p class="eyebrow">ОБО МНЕ</p><h1>${safeText(siteConfig.aboutTitle||"Обо мне")}</h1><p>${safeText(siteConfig.about||"")}</p><p>${safeText(siteConfig.aboutExtra||"")}</p><a href="#/">← Вернуться к работам</a>`:`<p class="eyebrow">КОНТАКТЫ</p><h1>ДАВАЙТЕ<br>СОЗДАДИМ.</h1><p>По вопросам сотрудничества и новым проектам:</p><p><a href="mailto:${safeText(siteConfig.email||"")}">${safeText(siteConfig.email||"")} ↗</a></p><a href="#/">← Вернуться к работам</a>`;
   app.prepend(section);
 }
-document.querySelectorAll(".category-chip").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;render();}));
+document.querySelector(".category-bar").addEventListener("click",e=>{const b=e.target.closest(".category-chip");if(b){activeCategory=b.dataset.category;render();}});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeProject()));

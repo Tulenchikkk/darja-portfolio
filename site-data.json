@@ -1,0 +1,92 @@
+{
+  "site": {
+    "name": "Дарья Горохова",
+    "title": "Дизайнер",
+    "tagline": "ДИЗАЙН,\nКОТОРЫЙ\nГОВОРИТ.",
+    "description": "Визуальные решения для цифровых и физических продуктов.",
+    "intro": "Идеи, превращённые в визуальные системы.",
+    "aboutTitle": "Привет. Я — Дарья.",
+    "about": "Я дизайнер. Создаю визуальные решения для цифровых и физических продуктов.",
+    "aboutExtra": "Здесь можно рассказать о специализации, опыте и подходе к работе.",
+    "approach": "Форма следует за смыслом.\nДетали создают впечатление.",
+    "email": "hello@example.com",
+    "github": "https://github.com/",
+    "behance": "https://www.behance.net/"
+  },
+  "categories": [
+    {
+      "id": "social",
+      "title": "Соцсети",
+      "folder": "social"
+    },
+    {
+      "id": "tabletop",
+      "title": "Настольные игры",
+      "folder": "tabletop"
+    },
+    {
+      "id": "print",
+      "title": "Печатная продукция",
+      "folder": "print"
+    },
+    {
+      "id": "websites",
+      "title": "Сайты",
+      "folder": "websites"
+    }
+  ],
+  "projects": [
+    {
+      "id": "websites/art-museum",
+      "title": "Art museum",
+      "category": "websites",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/works/websites/art-museum/cover.svg",
+      "images": [
+        "./portfolio/works/websites/art-museum/cover.svg"
+      ]
+    },
+    {
+      "id": "print/exhibition-catalog",
+      "title": "Exhibition catalog",
+      "category": "print",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/works/print/exhibition-catalog/cover.svg",
+      "images": [
+        "./portfolio/works/print/exhibition-catalog/cover.svg"
+      ]
+    },
+    {
+      "id": "tabletop/north-shadows",
+      "title": "North shadows",
+      "category": "tabletop",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/works/tabletop/north-shadows/cover.svg",
+      "images": [
+        "./portfolio/works/tabletop/north-shadows/cover.svg"
+      ]
+    },
+    {
+      "id": "social/visual-system",
+      "title": "Visual system",
+      "category": "social",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/works/social/visual-system/cover.svg",
+      "images": [
+        "./portfolio/works/social/visual-system/cover.svg"
+      ]
+    }
+  ]
+}
