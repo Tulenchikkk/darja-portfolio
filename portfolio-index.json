@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-14T17:53:32.831Z",
+  "projects": [
+    {
+      "id": "visual-system",
+      "title": "Визуальная система",
+      "category": "social",
+      "description": "Серия графических решений и шаблонов для социальных сетей.",
+      "year": 2026,
+      "role": "Графический дизайн",
+      "order": 10,
+      "cover": "./portfolio/social/visual-system/cover.svg",
+      "images": []
+    },
+    {
+      "id": "north-shadows",
+      "title": "Тени Севера",
+      "category": "board-games",
+      "description": "Концепция настольной игры: визуальный стиль, упаковка и игровые материалы.",
+      "year": 2025,
+      "role": "Концепция, дизайн, вёрстка",
+      "order": 20,
+      "cover": "./portfolio/board-games/north-shadows/cover.svg",
+      "images": []
+    },
+    {
+      "id": "exhibition-catalog",
+      "title": "Каталог выставки",
+      "category": "print",
+      "description": "Печатное издание с модульной сеткой и выразительной типографикой.",
+      "year": 2025,
+      "role": "Арт-дирекшн, вёрстка",
+      "order": 30,
+      "cover": "./portfolio/print/exhibition-catalog/cover.svg",
+      "images": []
+    },
+    {
+      "id": "art-museum",
+      "title": "Музей графики",
+      "category": "websites",
+      "description": "Концепция интерфейса сайта культурного пространства.",
+      "year": 2026,
+      "role": "UX/UI, визуальная концепция",
+      "order": 40,
+      "cover": "./portfolio/websites/art-museum/cover.svg",
+      "images": []
+    }
+  ]
+}

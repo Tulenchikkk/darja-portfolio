@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="description" content="Портфолио дизайнера Дарьи Гороховой — графический дизайн, настольные игры, печатная продукция и сайты.">
+  <title>Дарья Горохова — дизайнер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Дарья Горохова","jobTitle":"Дизайнер"}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="На главную">ДАРЬЯ ГОРОХОВА<span>дизайнер</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#/" data-nav="all">Работы</a>
+      <a href="#/about">Обо мне</a>
+      <a href="#/contacts">Контакты</a>
+    </nav>
+    <div class="social-links" aria-label="Социальные сети">
+      <a href="https://github.com/" aria-label="GitHub" target="_blank" rel="noreferrer">GH</a>
+      <a href="https://www.behance.net/" aria-label="Behance" target="_blank" rel="noreferrer">Bē</a>
+      <a href="mailto:hello@example.com" aria-label="Написать по почте">↗</a>
+    </div>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ПОРТФОЛИО · 2026</p>
+        <h1>ДИЗАЙН,<br>КОТОРЫЙ<br><span>ГОВОРИТ.</span></h1>
+        <p class="hero-description">Визуальные решения для цифровых<br class="desktop-only"> и физических продуктов.</p>
+      </div>
+      <div class="hero-art" aria-label="Абстрактная композиция">
+        <div class="art-block art-blue"></div><div class="art-block art-gray"></div>
+        <div class="art-circle"></div><div class="art-line"></div>
+        <span class="art-index">01 / 04</span>
+      </div>
+      <a class="hero-link" href="#works">СМОТРЕТЬ РАБОТЫ <span>↘</span></a>
+    </section>
+
+    <section class="works-section" id="works">
+      <div class="section-heading">
+        <div><p class="eyebrow">ИЗБРАННОЕ</p><h2>Работы<span class="count" id="project-count">—</span></h2></div>
+        <p class="section-note">Идеи, превращённые<br>в визуальные системы.</p>
+      </div>
+      <div class="category-bar" role="group" aria-label="Фильтр по категориям">
+        <button class="category-chip active" data-category="all">Все работы <span>↗</span></button>
+        <button class="category-chip" data-category="social">Соцсети</button>
+        <button class="category-chip" data-category="board-games">Настольные игры</button>
+        <button class="category-chip" data-category="print">Печатная продукция</button>
+        <button class="category-chip" data-category="websites">Сайты</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>Поиск</span><input id="search" type="search" placeholder="Название проекта…" autocomplete="off"></label>
+        <label class="sort-wrap">Сортировка
+          <select id="sort"><option value="order">По порядку</option><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="az">По названию</option></select>
+        </label>
+      </div>
+      <div id="project-grid" class="project-grid" aria-live="polite">
+        <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>По этому запросу ничего не найдено.</p>
+      <p class="data-note" id="data-note"></p>
+    </section>
+
+    <section class="about-strip" id="about-preview">
+      <p class="eyebrow">ПОДХОД</p><p>Форма следует за смыслом.<br><strong>Детали создают впечатление.</strong></p>
+      <a href="#/about" class="text-link">Больше обо мне ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> ДАРЬЯ ГОРОХОВА</span>
+    <span>СОЗДАНО С ВНИМАНИЕМ К ДЕТАЛЯМ</span>
+    <a href="#top">НАВЕРХ ↑</a>
+  </footer>
+
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр проекта">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <button class="back-button" data-close>← К РАБОТАМ</button>
+        <button class="icon-button" data-close aria-label="Закрыть проект">✕</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
+    <button class="lightbox-close" aria-label="Закрыть">✕</button>
+    <button class="lightbox-prev" aria-label="Предыдущее изображение">←</button>
+    <div class="lightbox-stage"><img id="lightbox-image" alt=""><div id="lightbox-caption"></div></div>
+    <button class="lightbox-next" aria-label="Следующее изображение">→</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
