@@ -45,7 +45,16 @@ for (const category of config.categories || []) {
     const coverCandidates = ['jpg','jpeg','png','webp','avif','gif','svg'].map(ext => path.join(COVERS_ROOT, category.folder, `${entry.name}.${ext}`));
     let coverFile = '';
     for (const candidate of coverCandidates) { try { await readFile(candidate); coverFile = candidate; break; } catch {} }
-    // Backward compatibility: if no separate cover exists, use the first project image.
+    // Fallback order:
+    // 1) separate cover in portfolio/covers/<category>/<project>.<ext>
+    // 2) cover.* inside the project folder (kept out of the gallery)
+    // 3) first regular project image
+    if (!coverFile) {
+      coverFile = assets.find(file =>
+        path.dirname(file) === folder &&
+        /^cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(path.basename(file))
+      ) || '';
+    }
     if (!coverFile) coverFile = images[0] || '';
     if (!images.length && !pdf && !coverFile) continue;
     projects.push({
