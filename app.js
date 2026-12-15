@@ -94,7 +94,7 @@ function renderGallery(p){
   const imgs=p.images.length?p.images:[p.cover].filter(Boolean);
   if(!imgs.length)return `<p class="empty-state">Изображения проекта пока не добавлены.</p>`;
   activeImages=imgs;
-  return `<div class="gallery-grid">${imgs.map((src,i)=>`<button class="gallery-item" data-image-index="${i}" aria-label="Увеличить изображение ${i+1}"><img loading="${i<2?"eager":"lazy"}" src="${safeText(src)}" alt="${safeText(p.title)} — изображение ${i+1}" onerror="this.style.opacity=.15"></button>`).join("")}</div>`;
+  return `<div class="gallery-grid${p.category==="print"?" gallery-grid--print":p.category==="social"?" gallery-grid--social":""}">${imgs.map((src,i)=>`<button class="gallery-item" data-image-index="${i}" aria-label="Увеличить изображение ${i+1}"><img loading="${i<2?"eager":"lazy"}" src="${safeText(src)}" alt="${safeText(p.title)} — изображение ${i+1}" onerror="this.style.opacity=.15"></button>`).join("")}</div>`;
 }
 function renderPdfShell(p){
   return `<div class="pdf-shell"><div class="pdf-toolbar"><span>PDF · ПРЕЗЕНТАЦИЯ</span><div><button id="pdf-out" aria-label="Уменьшить масштаб">−</button> <button id="pdf-in" aria-label="Увеличить масштаб">+</button> <button id="pdf-reset">По ширине</button> <a href="${safeText(p.pdf)}" target="_blank" rel="noreferrer"><button>Открыть PDF ↗</button></a></div></div><div class="pdf-pages" id="pdf-pages"><p class="pdf-fallback">Загружаем презентацию…</p></div></div>`;
