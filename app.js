@@ -163,7 +163,7 @@ function openProjectFromRoute(id){
 function showInfoPage(which){
   document.querySelector(".hero").hidden=true;document.querySelector(".works-section").hidden=true;document.querySelector(".about-strip").hidden=true;
   const old=document.getElementById("info-page");if(old)old.remove();
-  const section=document.createElement("section");section.id="info-page";section.className=`page-copy ${which}-page`;
+  const section=document.createElement("section");section.id="info-page";section.className=`page-copy ${which}-page`; if(which==="contacts") section.classList.add("contact-page");
   section.innerHTML=which==="about"?`<p class="eyebrow">ОБО МНЕ · ${safeText(siteConfig.experience||"")}</p><h1>${safeText(siteConfig.aboutTitle||"Обо мне")}</h1><p>${safeText(siteConfig.about||"")}</p><p>${safeText(siteConfig.aboutExtra||"")}</p><h2>Инструменты</h2><div class="tools-list">${(siteConfig.tools||[]).map(t=>`<div class="tool-item"><h3>${safeText(t.name)}</h3><p>${safeText(t.description)}</p></div>`).join("")}</div><a href="#/">← Вернуться к работам</a>`:`<p class="eyebrow">КОНТАКТЫ</p><h1>ДАВАЙТЕ<br>СОЗДАДИМ.</h1><p>${safeText(siteConfig.contactText||"По вопросам сотрудничества и новым проектам:")}</p><p><a href="mailto:${safeText(siteConfig.email||"")}">${safeText(siteConfig.email||"")} ↗</a></p><p><a href="tel:${safeText(siteConfig.phone||"")}">${safeText(siteConfig.phone||"")} ↗</a></p><a href="#/">← Вернуться к работам</a>`;
   app.prepend(section);
 }
