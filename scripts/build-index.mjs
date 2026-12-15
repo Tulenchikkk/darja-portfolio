@@ -45,10 +45,18 @@ for (const category of config.categories || []) {
     const coverCandidates = ['jpg','jpeg','png','webp','avif','gif','svg'].map(ext => path.join(COVERS_ROOT, category.folder, `${entry.name}.${ext}`));
     let coverFile = '';
     for (const candidate of coverCandidates) { try { await readFile(candidate); coverFile = candidate; break; } catch {} }
+    // Also support a dedicated cover folder named after the project:
+    // portfolio/covers/<category>/<project>/<image>.
+    if (!coverFile) {
+      const coverFolder = path.join(COVERS_ROOT, category.folder, entry.name);
+      const coverAssets = (await collectAssets(coverFolder)).filter(file => IMAGE_EXT.test(file));
+      coverFile = coverAssets[0] || '';
+    }
     // Fallback order:
-    // 1) separate cover in portfolio/covers/<category>/<project>.<ext>
-    // 2) cover.* inside the project folder (kept out of the gallery)
-    // 3) first regular project image
+    // 1) separate cover file in portfolio/covers/<category>/<project>.<ext>
+    // 2) first image inside portfolio/covers/<category>/<project>/
+    // 3) cover.* inside the project folder (kept out of the gallery)
+    // 4) first regular project image
     if (!coverFile) {
       coverFile = assets.find(file =>
         path.dirname(file) === folder &&

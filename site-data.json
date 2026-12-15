@@ -72,6 +72,32 @@
   ],
   "projects": [
     {
+      "id": "websites/Дизайн лендинга для подбора персонала",
+      "title": "Дизайн лендинга для подбора персонала",
+      "category": "websites",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/covers/websites/Дизайн лендинга для подбора персонала/Снимок экрана 2026-12-15 213455.png",
+      "images": [
+        "./portfolio/works/websites/Дизайн лендинга для подбора персонала/c020ce239422859.69289e78d5841.png"
+      ]
+    },
+    {
+      "id": "print/Проба",
+      "title": "Проба",
+      "category": "print",
+      "description": "",
+      "year": "",
+      "role": "",
+      "order": 9999,
+      "cover": "./portfolio/works/print/Проба/Снимок экрана 2026-12-14 192535.png",
+      "images": [
+        "./portfolio/works/print/Проба/Снимок экрана 2026-12-14 192535.png"
+      ]
+    },
+    {
       "id": "websites/art-museum",
       "title": "Art museum",
       "category": "websites",
