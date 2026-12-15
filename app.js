@@ -44,8 +44,10 @@ function applySiteContent(){
   setText(".brand",siteConfig.name||"ПОРТФОЛИО");
   const brand=document.querySelector(".brand"); if(brand){const span=document.createElement("span");span.textContent=siteConfig.title||"дизайнер";brand.append(span);}
   setText(".hero h1",siteConfig.tagline||"ДИЗАЙН, КОТОРЫЙ ГОВОРИТ.");
-  const hero=document.querySelector(".hero h1"); if(hero&&siteConfig.tagline)hero.innerHTML=safeText(siteConfig.tagline).replace(/\n/g,"<br>").replace(/ГОВОРИТ\./,"<span>ГОВОРИТ.</span>");
+  const hero=document.querySelector(".hero h1"); if(hero&&siteConfig.tagline){const lines=siteConfig.tagline.split("\n");hero.innerHTML=lines.map((line,i)=>i===lines.length-1?`<span>${safeText(line)}</span>`:safeText(line)).join("<br>");}
   setText(".hero-description",siteConfig.description);
+  document.title=(siteConfig.name||"Портфолио")+" — "+(siteConfig.title||"дизайнер");
+  const meta=document.querySelector('meta[name="description"]'); if(meta&&siteConfig.description)meta.content=siteConfig.description;
   setText(".section-note",siteConfig.intro);
   const approach=document.querySelector(".about-strip p:nth-of-type(2)");
   if(approach&&siteConfig.approach)approach.innerHTML=safeText(siteConfig.approach).replace(/\n/g,"<br>").replace(/Детали создают впечатление\./,"<strong>Детали создают впечатление.</strong>");
@@ -162,7 +164,7 @@ function showInfoPage(which){
   document.querySelector(".hero").hidden=true;document.querySelector(".works-section").hidden=true;document.querySelector(".about-strip").hidden=true;
   const old=document.getElementById("info-page");if(old)old.remove();
   const section=document.createElement("section");section.id="info-page";section.className="page-copy";
-  section.innerHTML=which==="about"?`<p class="eyebrow">ОБО МНЕ</p><h1>${safeText(siteConfig.aboutTitle||"Обо мне")}</h1><p>${safeText(siteConfig.about||"")}</p><p>${safeText(siteConfig.aboutExtra||"")}</p><a href="#/">← Вернуться к работам</a>`:`<p class="eyebrow">КОНТАКТЫ</p><h1>ДАВАЙТЕ<br>СОЗДАДИМ.</h1><p>По вопросам сотрудничества и новым проектам:</p><p><a href="mailto:${safeText(siteConfig.email||"")}">${safeText(siteConfig.email||"")} ↗</a></p><a href="#/">← Вернуться к работам</a>`;
+  section.innerHTML=which==="about"?`<p class="eyebrow">ОБО МНЕ · ${safeText(siteConfig.experience||"")}</p><h1>${safeText(siteConfig.aboutTitle||"Обо мне")}</h1><p>${safeText(siteConfig.about||"")}</p><p>${safeText(siteConfig.aboutExtra||"")}</p><h2>Инструменты</h2><div class="tools-list">${(siteConfig.tools||[]).map(t=>`<div class="tool-item"><h3>${safeText(t.name)}</h3><p>${safeText(t.description)}</p></div>`).join("")}</div><a href="#/">← Вернуться к работам</a>`:`<p class="eyebrow">КОНТАКТЫ</p><h1>ДАВАЙТЕ<br>СОЗДАДИМ.</h1><p>${safeText(siteConfig.contactText||"По вопросам сотрудничества и новым проектам:")}</p><p><a href="mailto:${safeText(siteConfig.email||"")}">${safeText(siteConfig.email||"")} ↗</a></p><p><a href="tel:${safeText(siteConfig.phone||"")}">${safeText(siteConfig.phone||"")} ↗</a></p><a href="#/">← Вернуться к работам</a>`;
   app.prepend(section);
 }
 document.querySelector(".category-bar").addEventListener("click",e=>{const b=e.target.closest(".category-chip");if(b){activeCategory=b.dataset.category;render();}});

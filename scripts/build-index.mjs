@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve('portfolio/works');
+const COVERS_ROOT = path.resolve('portfolio/covers');
 const CONFIG_PATH = path.resolve('site.json');
 const OUT = path.resolve('site-data.json');
 const IMAGE_EXT = /\.(avif|webp|png|jpe?g|gif|svg)$/i;
@@ -37,13 +38,16 @@ for (const category of config.categories || []) {
     if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
     const folder = path.join(categoryDir, entry.name);
     const assets = await collectAssets(folder);
-    const images = assets.filter(file => IMAGE_EXT.test(file));
+    const images = assets.filter(file => IMAGE_EXT.test(file) && !/^cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(path.basename(file)));
     const pdf = assets.find(file => /\.pdf$/i.test(file));
-    if (!images.length && !pdf) continue;
-
     const relativeKey = `${category.id}/${entry.name}`;
     const extra = (config.projects && config.projects[relativeKey]) || {};
-    const coverFile = images.find(file => /(^|[\\/])cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(file)) || images[0];
+    const coverCandidates = ['jpg','jpeg','png','webp','avif','gif','svg'].map(ext => path.join(COVERS_ROOT, category.folder, `${entry.name}.${ext}`));
+    let coverFile = '';
+    for (const candidate of coverCandidates) { try { await readFile(candidate); coverFile = candidate; break; } catch {} }
+    // Backward compatibility: if no separate cover exists, use the first project image.
+    if (!coverFile) coverFile = images[0] || '';
+    if (!images.length && !pdf && !coverFile) continue;
     projects.push({
       id: relativeKey,
       title: extra.title || titleFromSlug(entry.name),

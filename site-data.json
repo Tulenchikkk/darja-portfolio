@@ -1,15 +1,52 @@
 {
   "site": {
     "name": "Дарья Горохова",
-    "title": "Дизайнер",
-    "tagline": "ДИЗАЙН,\nКОТОРЫЙ\nГОВОРИТ.",
-    "description": "Визуальные решения для цифровых и физических продуктов.",
-    "intro": "Идеи, превращённые в визуальные системы.",
-    "aboutTitle": "Привет. Я — Дарья.",
-    "about": "Я дизайнер. Создаю визуальные решения для цифровых и физических продуктов.",
-    "aboutExtra": "Здесь можно рассказать о специализации, опыте и подходе к работе.",
-    "approach": "Форма следует за смыслом.\nДетали создают впечатление.",
-    "email": "hello@example.com"
+    "title": "Графический и полиграфический дизайнер",
+    "tagline": "ДИЗАЙН,\nКОТОРЫЙ\nРАБОТАЕТ КАК СИСТЕМА.",
+    "description": "Графический и полиграфический дизайнер. Создаю айдентику, визуальные системы, печатные и digital-материалы — от идеи до готового макета.",
+    "intro": "Визуальные решения, в которых эстетика встречается с системой.",
+    "aboutTitle": "Привет! Я — Дарья.",
+    "about": "Я графический и полиграфический дизайнер с 4-летним опытом. За это время я работала с корпоративным дизайном, digital-проектами, HR-коммуникациями и настольными играми.",
+    "aboutExtra": "Мне особенно близки айдентика, визуальные системы, полиграфия и препресс. Люблю, когда за выразительной графикой стоит продуманная структура, типографика не случайна, а каждый элемент находится на своём месте. В работе сочетаю творческий подход с практичностью и вниманием к деталям — для меня хороший дизайн не только красивый, но и понятный, последовательный и готовый к реальному использованию.",
+    "approach": "Сначала смысл и структура.\nЗатем — визуальная система и внимание к деталям.",
+    "email": "dgorohova51@gmail.com",
+    "phone": "89858759825",
+    "experience": "4 года в дизайне",
+    "contactText": "Открыта к новым задачам, сотрудничеству и интересным визуальным экспериментам. Если вам нужен дизайнер, который сочетает визуальную выразительность, системный подход и техническую точность, буду рада обсудить проект.",
+    "tools": [
+      {
+        "name": "Adobe Illustrator",
+        "description": "Векторная графика, айдентика, макеты, типографика и подготовка файлов к печати."
+      },
+      {
+        "name": "Adobe Photoshop",
+        "description": "Ретушь, обработка изображений, композитинг и растровые визуалы."
+      },
+      {
+        "name": "Adobe InDesign",
+        "description": "Многостраничные издания, журналы, каталоги, верстка и подготовка полиграфии."
+      },
+      {
+        "name": "Figma",
+        "description": "Макеты интерфейсов, визуальные концепции, компоненты и цифровые продукты."
+      },
+      {
+        "name": "Tilda",
+        "description": "Создание и оформление сайтов, структура страниц и визуальная подача контента."
+      },
+      {
+        "name": "Microsoft Word",
+        "description": "Работа с документами и текстовыми материалами."
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "description": "Презентации, визуальная структура информации и оформление слайдов."
+      },
+      {
+        "name": "AI-инструменты",
+        "description": "Поиск идей, визуальные эксперименты, концепты и черновые материалы."
+      }
+    ]
   },
   "categories": [
     {
@@ -42,10 +79,8 @@
       "year": "",
       "role": "",
       "order": 9999,
-      "cover": "./portfolio/works/websites/art-museum/cover.svg",
-      "images": [
-        "./portfolio/works/websites/art-museum/cover.svg"
-      ]
+      "cover": "./portfolio/covers/websites/art-museum.svg",
+      "images": []
     },
     {
       "id": "print/exhibition-catalog",
@@ -55,10 +90,8 @@
       "year": "",
       "role": "",
       "order": 9999,
-      "cover": "./portfolio/works/print/exhibition-catalog/cover.svg",
-      "images": [
-        "./portfolio/works/print/exhibition-catalog/cover.svg"
-      ]
+      "cover": "./portfolio/covers/print/exhibition-catalog.svg",
+      "images": []
     },
     {
       "id": "tabletop/north-shadows",
@@ -68,10 +101,8 @@
       "year": "",
       "role": "",
       "order": 9999,
-      "cover": "./portfolio/works/tabletop/north-shadows/cover.svg",
-      "images": [
-        "./portfolio/works/tabletop/north-shadows/cover.svg"
-      ]
+      "cover": "./portfolio/covers/tabletop/north-shadows.svg",
+      "images": []
     },
     {
       "id": "social/visual-system",
@@ -81,10 +112,8 @@
       "year": "",
       "role": "",
       "order": 9999,
-      "cover": "./portfolio/works/social/visual-system/cover.svg",
-      "images": [
-        "./portfolio/works/social/visual-system/cover.svg"
-      ]
+      "cover": "./portfolio/covers/social/visual-system.svg",
+      "images": []
     }
   ]
 }
