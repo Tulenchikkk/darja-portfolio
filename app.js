@@ -94,7 +94,19 @@ function renderGallery(p){
   const imgs=p.images.length?p.images:[p.cover].filter(Boolean);
   if(!imgs.length)return `<p class="empty-state">Изображения проекта пока не добавлены.</p>`;
   activeImages=imgs;
-  return `<div class="gallery-grid${p.category==="print"?" gallery-grid--print":p.category==="social"?" gallery-grid--social":""}">${imgs.map((src,i)=>`<button class="gallery-item" data-image-index="${i}" aria-label="Увеличить изображение ${i+1}"><img loading="${i<2?"eager":"lazy"}" src="${safeText(src)}" alt="${safeText(p.title)} — изображение ${i+1}" onerror="this.style.opacity=.15"></button>`).join("")}</div>`;
+  const mode=p.category==="tabletop"?"gallery--tabletop":p.category==="print"?"gallery--print":"";
+  return `<section class="project-gallery ${mode}" aria-label="Галерея проекта">
+    <div class="gallery-carousel">
+      <button class="gallery-nav gallery-prev" type="button" data-gallery-step="-1" aria-label="Предыдущее изображение" ${imgs.length<2?"disabled":""}>‹</button>
+      <div class="gallery-viewport">
+        <div class="gallery-track">
+          ${imgs.map((src,i)=>`<button class="gallery-slide" data-image-index="${i}" type="button" aria-label="Открыть изображение ${i+1}"><img loading="${i<2?"eager":"lazy"}" src="${safeText(src)}" alt="${safeText(p.title)} — изображение ${i+1}" onerror="this.style.opacity=.15"></button>`).join("")}
+        </div>
+      </div>
+      <button class="gallery-nav gallery-next" type="button" data-gallery-step="1" aria-label="Следующее изображение" ${imgs.length<2?"disabled":""}>›</button>
+    </div>
+    <div class="gallery-status"><span class="gallery-current">1</span><span class="gallery-status-separator">/</span><span>${imgs.length}</span></div>
+  </section>`;
 }
 function renderPdfShell(p){
   return `<div class="pdf-shell"><div class="pdf-toolbar"><span>PDF · ПРЕЗЕНТАЦИЯ</span><div><button id="pdf-out" aria-label="Уменьшить масштаб">−</button> <button id="pdf-in" aria-label="Увеличить масштаб">+</button> <button id="pdf-reset">По ширине</button> <a href="${safeText(p.pdf)}" target="_blank" rel="noreferrer"><button>Открыть PDF ↗</button></a></div></div><div class="pdf-pages" id="pdf-pages"><p class="pdf-fallback">Загружаем презентацию…</p></div></div>`;
@@ -171,7 +183,23 @@ document.querySelector(".category-bar").addEventListener("click",e=>{const b=e.t
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeProject()));
-modalContent.addEventListener("click",e=>{const b=e.target.closest("[data-image-index]");if(b)showLightbox(+b.dataset.imageIndex);});
+modalContent.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-gallery-step]");
+  if(nav){
+    const viewport=modalContent.querySelector(".gallery-viewport");
+    if(viewport)viewport.scrollBy({left:viewport.clientWidth*Number(nav.dataset.galleryStep),behavior:"smooth"});
+    return;
+  }
+  const b=e.target.closest("[data-image-index]");
+  if(b)showLightbox(+b.dataset.imageIndex);
+});
+modalContent.addEventListener("scroll",e=>{
+  const viewport=e.target.closest(".gallery-viewport");
+  if(!viewport)return;
+  const gallery=viewport.closest(".project-gallery");
+  const current=gallery?.querySelector(".gallery-current");
+  if(current)current.textContent=String(Math.round(viewport.scrollLeft/viewport.clientWidth)+1);
+},true);
 document.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
 document.querySelector(".lightbox-prev").addEventListener("click",()=>moveLightbox(-1));
 document.querySelector(".lightbox-next").addEventListener("click",()=>moveLightbox(1));
