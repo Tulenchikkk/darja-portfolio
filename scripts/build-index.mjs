@@ -33,8 +33,8 @@ async function collectAssets(dir) {
   return found.sort((a,b) => {
     const an = path.basename(a).normalize('NFC');
     const bn = path.basename(b).normalize('NFC');
-    const aPreview = /\[catan\]/i.test(an);
-    const bPreview = /\[catan\]/i.test(bn);
+    const aPreview = /\\[catan\\]/i.test(an);
+    const bPreview = /\\[catan\\]/i.test(bn);
     if (aPreview !== bPreview) return aPreview ? 1 : -1;
     return collator.compare(an, bn) ||
       collator.compare(path.relative(dir, a).normalize('NFC'), path.relative(dir, b).normalize('NFC'));
@@ -50,8 +50,7 @@ for (const category of config.categories || []) {
     const relativeKey = `${category.id}/${entry.name}`;
     const extra = (config.projects && config.projects[relativeKey]) || {};
     const images = assets.filter(file => IMAGE_EXT.test(file) && !/^cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(path.basename(file)));
-    // Optional manual sequence: site.json -> projects["category/project"].imageOrder.
-    // Listed names appear first in exactly that order; remaining images use natural filename order.
+    // Optional explicit image sequence in site.json: projects["category/project"].imageOrder.
     if (Array.isArray(extra.imageOrder) && extra.imageOrder.length) {
       const rank = new Map(extra.imageOrder.map((name, index) => [String(name).normalize('NFC'), index]));
       images.sort((a,b) => {
