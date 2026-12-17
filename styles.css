@@ -325,3 +325,21 @@
     margin-left:-50% !important;
   }
 }
+
+
+/* WEBSITE GALLERY — gentler zoom: keep most of the full layout visible. */
+.project-gallery.gallery--websites .gallery-slide img{
+  width:125% !important;
+  min-width:125% !important;
+  max-width:none !important;
+  height:auto !important;
+  max-height:none !important;
+  margin-left:-12.5% !important;
+}
+@media(max-width:600px){
+  .project-gallery.gallery--websites .gallery-slide img{
+    width:125% !important;
+    min-width:125% !important;
+    margin-left:-12.5% !important;
+  }
+}
