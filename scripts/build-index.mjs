@@ -29,7 +29,16 @@ async function collectAssets(dir) {
     if (entry.isDirectory()) found.push(...await collectAssets(full));
     else if (ASSET_EXT.test(entry.name) && !entry.name.startsWith('.')) found.push(full);
   }
-  return found.sort((a,b) => a.localeCompare(b, 'ru', { numeric: true }));
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  return found.sort((a,b) => {
+    const an = path.basename(a).normalize('NFC');
+    const bn = path.basename(b).normalize('NFC');
+    const aPreview = /\[catan\]/i.test(an);
+    const bPreview = /\[catan\]/i.test(bn);
+    if (aPreview !== bPreview) return aPreview ? 1 : -1;
+    return collator.compare(an, bn) ||
+      collator.compare(path.relative(dir, a).normalize('NFC'), path.relative(dir, b).normalize('NFC'));
+  });
 }
 
 for (const category of config.categories || []) {
@@ -38,10 +47,22 @@ for (const category of config.categories || []) {
     if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
     const folder = path.join(categoryDir, entry.name);
     const assets = await collectAssets(folder);
-    const images = assets.filter(file => IMAGE_EXT.test(file) && !/^cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(path.basename(file)));
-    const pdf = assets.find(file => /\.pdf$/i.test(file));
     const relativeKey = `${category.id}/${entry.name}`;
     const extra = (config.projects && config.projects[relativeKey]) || {};
+    const images = assets.filter(file => IMAGE_EXT.test(file) && !/^cover\.(avif|webp|png|jpe?g|gif|svg)$/i.test(path.basename(file)));
+    // Optional manual sequence: site.json -> projects["category/project"].imageOrder.
+    // Listed names appear first in exactly that order; remaining images use natural filename order.
+    if (Array.isArray(extra.imageOrder) && extra.imageOrder.length) {
+      const rank = new Map(extra.imageOrder.map((name, index) => [String(name).normalize('NFC'), index]));
+      images.sort((a,b) => {
+        const an = path.basename(a).normalize('NFC');
+        const bn = path.basename(b).normalize('NFC');
+        const ar = rank.has(an) ? rank.get(an) : Number.MAX_SAFE_INTEGER;
+        const br = rank.has(bn) ? rank.get(bn) : Number.MAX_SAFE_INTEGER;
+        return ar - br || an.localeCompare(bn, 'en', { numeric: true, sensitivity: 'base' });
+      });
+    }
+    const pdf = assets.find(file => /\.pdf$/i.test(file));
     const coverCandidates = ['jpg','jpeg','png','webp','avif','gif','svg'].map(ext => path.join(COVERS_ROOT, category.folder, `${entry.name}.${ext}`));
     let coverFile = '';
     for (const candidate of coverCandidates) { try { await readFile(candidate); coverFile = candidate; break; } catch {} }
