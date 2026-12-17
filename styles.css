@@ -238,15 +238,28 @@
 }
 
 
-/* Только сайты: увеличенный просмотр длинных скриншотов страниц. */
-.gallery--websites .gallery-slide{overflow:hidden}
+/* Сайты: показываем длинный скриншот на всю ширину галереи,
+   а страницу прокручиваем вертикально внутри текущего слайда. */
+.gallery--websites .gallery-slide{
+  height:76vh;
+  max-height:900px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  align-items:flex-start;
+  justify-content:center;
+  cursor:zoom-in;
+  scrollbar-width:thin;
+  scrollbar-color:#aeb5ba transparent;
+}
 .gallery--websites .gallery-slide img{
-  max-width:132%;
-  max-height:132%;
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  object-fit:initial;
 }
 @media(max-width:600px){
-  .gallery--websites .gallery-slide img{
-    max-width:116%;
-    max-height:116%;
-  }
+  .gallery--websites .gallery-slide{height:68vh}
 }
