@@ -94,7 +94,7 @@ function renderGallery(p){
   const imgs=p.images.length?p.images:[p.cover].filter(Boolean);
   if(!imgs.length)return `<p class="empty-state">Изображения проекта пока не добавлены.</p>`;
   activeImages=imgs;
-  const mode=p.category==="tabletop"?"gallery--tabletop":p.category==="print"?"gallery--print":"";
+  const mode=p.category==="tabletop"?"gallery--tabletop":p.category==="print"?"gallery--print":p.category==="websites"?"gallery--websites":"";
   return `<section class="project-gallery ${mode}" aria-label="Галерея проекта">
     <div class="gallery-carousel">
       <button class="gallery-nav gallery-prev" type="button" data-gallery-step="-1" aria-label="Предыдущее изображение" ${imgs.length<2?"disabled":""}>‹</button>

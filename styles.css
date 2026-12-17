@@ -236,3 +236,17 @@
   .project-image img{width:88%;height:88%;padding:0}
   .project-title{font-size:15px}
 }
+
+
+/* Только сайты: увеличенный просмотр длинных скриншотов страниц. */
+.gallery--websites .gallery-slide{overflow:hidden}
+.gallery--websites .gallery-slide img{
+  max-width:132%;
+  max-height:132%;
+}
+@media(max-width:600px){
+  .gallery--websites .gallery-slide img{
+    max-width:116%;
+    max-height:116%;
+  }
+}
